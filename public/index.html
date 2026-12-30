@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Mubasheer Personal AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Mubasheer AI</h1>
+        <p>Your personal AI assistant</p>
+      </div>
+      <button id="newChatBtn" class="logo-button" type="button" aria-label="New chat" title="New chat">U</button>
+    </header>
+
+    <section id="chat" class="chat" aria-live="polite">
+      <div class="message assistant">
+        <strong>Mubasheer AI</strong>
+        <p>Hi! What would you like help with today?</p>
+      </div>
+    </section>
+
+    <!-- Selected attachments will appear above the composer. -->
+    <div id="attachmentArea" class="attachment-area" aria-live="polite"></div>
+
+    <!-- Kept for compatibility with the current image-upload JavaScript. -->
+    <div id="imagePreview" class="image-preview" hidden>
+      <img id="previewImage" alt="Selected image preview">
+      <button id="removeImageBtn" type="button">Remove image</button>
+    </div>
+
+    <form id="chatForm" class="composer">
+      <button
+        id="attachImageBtn"
+        class="icon-button plus-button"
+        type="button"
+        aria-label="Add attachment"
+        title="Add attachment"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
+
+      <textarea
+        id="messageInput"
+        rows="1"
+        placeholder="Type or hold to talk"
+        aria-label="Your message"
+      ></textarea>
+
+      <button
+        id="dictationBtn"
+        class="icon-button"
+        type="button"
+        aria-label="Dictate message"
+        title="Dictate message"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="12" rx="3"></rect>
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"></path>
+        </svg>
+      </button>
+
+      <button
+        id="voiceChatBtn"
+        class="voice-chat-button"
+        type="button"
+        aria-label="Start voice chat"
+        title="Start voice chat"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 10v4"></path>
+        </svg>
+        <span>Voice chat</span>
+      </button>
+      <button
+        id="sendBtn"
+        class="icon-button send-button"
+        type="submit"
+        aria-label="Send message"
+        title="Send message"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 19V5M6 11l6-6 6 6"></path>
+        </svg>
+      </button>
+    </form>
+
+    <p id="composerStatus" class="composer-status" aria-live="polite"></p>
+
+    <!-- The plus menu will be opened and closed by app.js. -->
+    <section id="addSheet" class="add-sheet" aria-labelledby="addSheetTitle" hidden>
+      <div class="sheet-heading">
+        <h2 id="addSheetTitle">Add to session</h2>
+        <button
+          id="closeSheetBtn"
+          class="icon-button"
+          type="button"
+          aria-label="Close attachment menu"
+          title="Close"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="cameraBtn" class="sheet-action" type="button">
+          <span class="sheet-action-icon" aria-hidden="true">📷</span>
+          <span>Camera</span>
+        </button>
+        <button id="photosBtn" class="sheet-action" type="button">
+          <span class="sheet-action-icon" aria-hidden="true">🖼️</span>
+          <span>Photos</span>
+        </button>
+        <button id="filesBtn" class="sheet-action" type="button">
+          <span class="sheet-action-icon" aria-hidden="true">📎</span>
+          <span>Files</span>
+        </button>
+      </div>
+
+      <button id="recordVideoBtn" class="sheet-row" type="button">
+        <span aria-hidden="true">🎥</span>
+        <span>Record video</span>
+      </button>
+      <button id="recordAudioBtn" class="sheet-row" type="button">
+        <span aria-hidden="true">🎙️</span>
+        <span>Record audio</span>
+      </button>
+    </section>
+
+    <!-- File pickers; the browser asks for access when the user chooses one. -->
+    <input id="imageInput" type="file" accept="image/*" hidden>
+    <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+    <input id="fileInput" type="file" accept="*/*" hidden>
+
+    <input
+      id="videoInput"
+      type="file"
+      accept="video/*"
+      capture="environment"
+      hidden
+    >
+
+    <input
+      id="audioInput"
+      type="file"
+      accept="audio/*"
+      capture
+      hidden
+    >
+
+    <!-- Voice conversation controls. -->
+    <section id="voicePanel" class="voice-panel" hidden>
+      <div class="voice-panel-heading">
+        <strong>Voice chat</strong>
+        <button
+          id="closeVoiceBtn"
+          class="icon-button"
+          type="button"
+          aria-label="Close voice chat"
+          title="Close voice chat"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <label for="voiceSelect">Assistant voice</label>
+      <select id="voiceSelect">
+        <option value="">Loading available voices…</option>
+      </select>
+
+      <button id="previewVoiceBtn" type="button">Preview voice</button>
+      <p id="voiceStatus" aria-live="polite">Choose a voice to begin.</p>
+      <button id="startVoiceBtn" type="button">Start voice chat</button>
+      <button id="stopVoiceBtn" type="button" hidden>Stop voice chat</button>
+    </section>
+
+
+    <p class="note">AI can make mistakes. Check important information.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

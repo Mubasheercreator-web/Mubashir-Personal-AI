@@ -1,0 +1,15 @@
+{
+  "name": "mubasheer-personal-ai-assistant",
+  "version": "1.0.0",
+  "description": "Mubasheer Personal AI Assistant",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "gaxios": "^8.4.0"
+  }
+}
